@@ -54,5 +54,8 @@ db.Veterinarios.find(({"Metadata.0.Nombre}:"Andalucía",{"Metadata.1.Nombre}:"si
 ```
 db.Veterinarios.find({"MetaData.0.Variable.Codigo":"CCAA"},{"Metadata.1.Nombre":1}).sort({"Data.0.Valor":-1})
 ```
-````
+
   - Muestra un listado de provincias con más de 50 profesionales en activo. Deberá aparecer ordenado de forma ascendente
+```
+db.Veterinarios.find({$or: [{ "MetaData.0.Variable.Codigo": "PROV" },{ "MetaData.1.Variable.Codigo": "PROV" }],"MetaData.1.Nombre": "Colegiados no jubilados","MetaData.2.Nombre": "Total","Data.0.Valor": { $gt: 50 }},{"MetaData.0.Nombre": 1,"Data.0.Valor": 1,_id: 0 }).sort({ "Data.0.Valor": 1 })
+```
